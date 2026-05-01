@@ -1,0 +1,169 @@
+@import "tailwindcss";
+
+@theme {
+  /* Core Colors */
+  --color-primary: #f2ca50;
+  --color-on-primary: #3c2f00;
+  --color-primary-container: #d4af37;
+  --color-on-primary-container: #554300;
+  --color-primary-fixed: #ffe088;
+  --color-primary-fixed-dim: #e9c349;
+  --color-on-primary-fixed: #241a00;
+  --color-on-primary-fixed-variant: #574500;
+
+  --color-secondary: #d3c5ad;
+  --color-on-secondary: #382f1e;
+  --color-secondary-container: #524835;
+  --color-on-secondary-container: #c5b79f;
+  --color-secondary-fixed: #f0e0c8;
+  --color-secondary-fixed-dim: #d3c5ad;
+  --color-on-secondary-fixed: #221b0b;
+  --color-on-secondary-fixed-variant: #4f4533;
+
+  --color-tertiary: #bfcdff;
+  --color-on-tertiary: #082b72;
+  --color-tertiary-container: #97b0ff;
+  --color-on-tertiary-container: #254188;
+  --color-tertiary-fixed: #dbe1ff;
+  --color-tertiary-fixed-dim: #b4c5ff;
+  --color-on-tertiary-fixed: #00174b;
+  --color-on-tertiary-fixed-variant: #27438a;
+
+  --color-background: #16130b;
+  --color-on-background: #eae1d4;
+  --color-surface: #16130b;
+  --color-on-surface: #eae1d4;
+  --color-surface-variant: #38342b;
+  --color-on-surface-variant: #d0c5af;
+  --color-outline: #99907c;
+  --color-outline-variant: #4d4635;
+
+  --color-surface-dim: #16130b;
+  --color-surface-bright: #3d392f;
+  --color-surface-container-lowest: #110e07;
+  --color-surface-container-low: #1f1b13;
+  --color-surface-container: #231f17;
+  --color-surface-container-high: #2d2a21;
+  --color-surface-container-highest: #38342b;
+
+  /* Typography */
+  --font-ui-label-caps: "Montserrat", sans-serif;
+  --font-display-hero: "Playfair Display", serif;
+  --font-body-prose: "Manrope", sans-serif;
+  --font-h1-museum: "Playfair Display", serif;
+  --font-caption-italic: "Playfair Display", serif;
+  --font-h2-collection: "Playfair Display", serif;
+
+  /* Spacing */
+  --spacing-margin-edge: 64px;
+  --spacing-glass-padding: 32px;
+  --spacing-unit: 8px;
+  --spacing-gutter: 24px;
+}
+
+@layer base {
+  button {
+    @apply bg-transparent border-none p-0 cursor-pointer outline-none;
+    appearance: none;
+  }
+}
+
+@layer utilities {
+  .glass-vitrine {
+    background: linear-gradient(135deg, rgba(22, 19, 11, 0.4) 0%, rgba(10, 10, 10, 0.8) 100%);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    border: 1px solid rgba(212, 175, 55, 0.2);
+  }
+  .vitrine-level-1 {
+    backdrop-filter: blur(15px);
+    border: 1px solid rgba(212, 175, 55, 0.2);
+  }
+  .vitrine-level-overlay {
+    backdrop-filter: blur(30px);
+  }
+  .glass-overlay {
+    background: rgba(22, 19, 11, 0.6);
+    backdrop-filter: blur(30px);
+    -webkit-backdrop-filter: blur(30px);
+  }
+  .inner-glow {
+    box-shadow: inset 1px 1px 0px 0px rgba(255, 255, 255, 0.1);
+  }
+  .bg-exhibition {
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+  }
+  .bg-marble-gradient {
+    background: linear-gradient(to right, #0a0a0a, #1a1a1a, #2a2a2a, #1a1a1a, #0a0a0a);
+  }
+  
+  .scrollbar-hide::-webkit-scrollbar {
+      display: none;
+  }
+  .scrollbar-hide {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+  }
+}
+
+@keyframes shimmer {
+  0% { transform: translateX(-100%) skewX(-15deg); }
+  100% { transform: translateX(200%) skewX(-15deg); }
+}
+
+.btn-gold-shimmer {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, #d4af37 0%, #f2ca50 50%, #d4af37 100%);
+  transition: all 0.3s ease;
+  color: #3c2f00;
+}
+
+.btn-gold-shimmer::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 50%;
+  height: 100%;
+  background: linear-gradient(
+      to right,
+      transparent,
+      rgba(255, 255, 255, 0.4),
+      transparent
+  );
+  animation: shimmer 3s infinite;
+}
+
+html {
+  scroll-behavior: smooth;
+  overflow-x: hidden;
+}
+
+body {
+  margin: 0;
+  background-color: #16130b;
+  color: #eae1d4;
+  font-family: var(--font-body-prose);
+  overflow-x: hidden;
+}
+
+/* Premium Gold/Platinum Level Textures */
+.text-gold {
+  background: linear-gradient(135deg, #d4af37 0%, #f2ca50 50%, #d4af37 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.text-platinum {
+  background: linear-gradient(135deg, #e5e4e2 0%, #ffffff 50%, #e5e4e2 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.blueprint-mode {
+  filter: invert(1) hue-rotate(180deg) brightness(0.8) contrast(1.2);
+}
+

@@ -19,6 +19,7 @@ const bgUrl = ref('https://lh3.googleusercontent.com/aida-public/AB6AXuCjORYu5CR
       </div>
       <nav class="hidden md:flex space-x-8 font-ui-label-caps tracking-widest uppercase text-xs">
         <router-link to="/" class="text-on-surface-variant hover:text-amber-200 transition-colors duration-500 cursor-pointer" active-class="text-primary border-b border-primary pb-1">Masterwork</router-link>
+        <router-link to="/products" class="text-on-surface-variant hover:text-amber-200 transition-colors duration-500 cursor-pointer" active-class="text-primary border-b border-primary pb-1">Products</router-link>
         <router-link to="/traceability" class="text-on-surface-variant hover:text-amber-200 transition-colors duration-500 cursor-pointer" active-class="text-primary border-b border-primary pb-1">Traceability</router-link>
         <router-link to="/archives" class="text-on-surface-variant hover:text-amber-200 transition-colors duration-500 cursor-pointer" active-class="text-primary border-b border-primary pb-1">Archives</router-link>
         <router-link to="/bespoke" class="text-on-surface-variant hover:text-amber-200 transition-colors duration-500 cursor-pointer" active-class="text-primary border-b border-primary pb-1">Bespoke</router-link>
@@ -53,6 +54,7 @@ const bgUrl = ref('https://lh3.googleusercontent.com/aida-public/AB6AXuCjORYu5CR
         <div>
           <h4 class="font-ui-label-caps text-primary mb-6 uppercase tracking-widest">Heritage</h4>
           <ul class="space-y-4 font-body-prose text-sm text-on-surface-variant">
+            <li><router-link to="/products" class="hover:text-primary transition-colors">Collection</router-link></li>
             <li><router-link to="/archives" class="hover:text-primary transition-colors">The Vault</router-link></li>
             <li><router-link to="/traceability" class="hover:text-primary transition-colors">Our Mines</router-link></li>
             <li><router-link to="/bespoke" class="hover:text-primary transition-colors">The Atelier</router-link></li>

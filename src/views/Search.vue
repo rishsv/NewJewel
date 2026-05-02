@@ -42,8 +42,8 @@ onMounted(() => {
           :key="item.id"
           class="stagger-item glass-vitrine inner-glow p-6 rounded-xl group cursor-pointer hover:-translate-y-2 transition-all duration-500 bg-surface-container-low/60"
         >
-          <div class="aspect-square rounded-lg overflow-hidden mb-6 bg-black/40 border border-white/5">
-            <img :src="item.image" :alt="item.name" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700 opacity-90 group-hover:opacity-100" />
+          <div class="aspect-square rounded-lg overflow-hidden mb-6 bg-black/20 border border-white/5">
+            <img :src="item.image" :alt="item.name" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" />
           </div>
           <div class="space-y-2">
             <span class="font-ui-label-caps text-[10px] text-primary uppercase tracking-[0.2em] block">{{ item.category }}</span>
